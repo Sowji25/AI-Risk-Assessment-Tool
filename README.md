@@ -1,17 +1,18 @@
 # AI-Powered Risk Assessment Tool
 
-## Overview
-This project is a Flask-based web application that helps assess cybersecurity risks based on asset details, threats, and vulnerabilities.
+## Project Overview
+The AI-Powered Risk Assessment Tool is a web application developed using Flask and SQLite to assess cybersecurity risks for organizational assets. Users can log in, perform risk assessments, view assessment history, generate PDF reports, and export data to CSV.
 
 ## Features
 - User Login Authentication
-- Risk Score Calculation
-- Risk Level Classification
-- Dashboard with Charts
+- Risk Assessment
+- Dashboard with Statistics
 - Assessment History
-- Search, Edit & Delete
+- Edit/Delete Assessments
 - PDF Report Generation
 - CSV Export
+- SQLite Database
+- Responsive UI
 
 ## Technologies Used
 - Python
@@ -23,16 +24,26 @@ This project is a Flask-based web application that helps assess cybersecurity ri
 - Chart.js
 - ReportLab
 
-## How to Run
-1. Install dependencies:
-   pip install -r requirements.txt
+## Installation
 
-2. Run the application:
-   python app.py
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
-3. Open in browser:
-   http://127.0.0.1:5000
+## Project Structure
 
-## Login Credentials
-Username: admin
-Password: admin123
+```
+AI-Risk-Assessment-Tool/
+│
+├── app.py
+├── requirements.txt
+├── risk.db
+├── templates/
+├── static/
+└── reports/
+```
+
+## Author
+
+**Sowjanya Derangula**
