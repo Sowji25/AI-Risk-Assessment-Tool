@@ -50,16 +50,16 @@ AI-Risk-Assessment-Tool/
 ## Project Screenshots
 
 ### Login Page
-![Login](screenshots/Login_Page.png)
+![Login](screenshots/login-page.png)
 
 ### Risk Assessment Form
-![Form](screenshots/Risk_Assessment_Form.png)
+![Form](screenshots/risk-assessment-form.png)
 
 ### Risk Assessment Result
-![Result](screenshots/Risk_Result.png)
+![Result](screenshots/assessment-result.png)
 
 ### Assessment History
-![History](screenshots/Assessment_History.png)
+![History](screenshots/assessment-history.png)
 
 ### PDF Report
-![PDF](screenshots/PDF_Report.png)
+![PDF](screenshots/pdf-report.png)
