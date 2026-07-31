@@ -47,3 +47,19 @@ AI-Risk-Assessment-Tool/
 ## Author
 
 **Sowjanya Derangula**
+## Project Screenshots
+
+### Login Page
+![Login](screenshots/Login_Page.png)
+
+### Risk Assessment Form
+![Form](screenshots/Risk_Assessment_Form.png)
+
+### Risk Assessment Result
+![Result](screenshots/Risk_Result.png)
+
+### Assessment History
+![History](screenshots/Assessment_History.png)
+
+### PDF Report
+![PDF](screenshots/PDF_Report.png)
