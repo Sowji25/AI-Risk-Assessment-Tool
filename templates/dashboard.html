@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>AI-Powered Risk Assessment Tool</h2>
+
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('export_csv') }}">Export CSV</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>Risk Assessment Dashboard</h2>
+
+    <div class="dashboard-cards">
+
+    <div class="card total">
+        <h3>Total</h3>
+        <h1>{{ total }}</h1>
+    </div>
+
+    <div class="card critical">
+        <h3>Critical</h3>
+        <h1>{{ critical }}</h1>
+    </div>
+
+    <div class="card high">
+        <h3>High</h3>
+        <h1>{{ high }}</h1>
+    </div>
+
+    <div class="card medium">
+        <h3>Medium</h3>
+        <h1>{{ medium }}</h1>
+    </div>
+
+    <div class="card low">
+        <h3>Low</h3>
+        <h1>{{ low }}</h1>
+    </div>
+
+    <div class="card avg">
+        <h3>Average Score</h3>
+        <h1>{{ avg_score }}</h1>
+    </div>
+
+</div>
+
+    <br>
+
+<div class="chart-box">
+
+    <h2>Risk Level Distribution</h2>
+
+    <canvas id="riskChart"></canvas>
+
+</div>
+
+<br>
+
+<div class="chart-box">
+
+    <h2>Risk Level Bar Chart</h2>
+
+    <canvas id="barChart"></canvas>
+
+</div>
+
+<br>
+
+<a href="{{ url_for('home') }}">
+    <button>Back to Home</button>
+</a>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('riskChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Critical', 'High', 'Medium', 'Low'],
+        datasets: [{
+            data: [
+                {{ critical }},
+                {{ high }},
+                {{ medium }},
+                {{ low }}
+            ],
+            backgroundColor: [
+                '#dc3545',
+                '#fd7e14',
+                '#ffc107',
+                '#28a745'
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+const bar = document.getElementById('barChart');
+
+new Chart(bar, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['Critical','High','Medium','Low'],
+
+        datasets: [{
+
+            label: 'Risk Count',
+
+            data: [
+                {{ critical }},
+                {{ high }},
+                {{ medium }},
+                {{ low }}
+            ],
+
+            backgroundColor: [
+                '#dc3545',
+                '#fd7e14',
+                '#ffc107',
+                '#28a745'
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+
+    }
+
+});
+</script>
+</body>
+</html>
